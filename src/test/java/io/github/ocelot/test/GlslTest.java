@@ -440,4 +440,16 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testPrecision() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        #version 330 core
+        // Precision qualifiers are allowed but ignored on desktop GLSL
+        precision mediump float;
+        void main() {
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }

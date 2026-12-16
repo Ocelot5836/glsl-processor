@@ -3,6 +3,7 @@ package io.github.ocelot.glslprocessor.api.visitor;
 import io.github.ocelot.glslprocessor.api.grammar.GlslVersionStatement;
 import io.github.ocelot.glslprocessor.api.node.GlslNode;
 import io.github.ocelot.glslprocessor.api.node.GlslTree;
+import io.github.ocelot.glslprocessor.api.node.expression.GlslPrecisionNode;
 import io.github.ocelot.glslprocessor.api.node.function.GlslFunctionNode;
 import io.github.ocelot.glslprocessor.api.node.variable.GlslNewFieldNode;
 import io.github.ocelot.glslprocessor.api.node.variable.GlslStructDeclarationNode;
@@ -68,6 +69,15 @@ public class GlslTreeVisitor {
     public void visitDeclaration(GlslVariableDeclarationNode node) {
         if (this.parent != null) {
             this.parent.visitDeclaration(node);
+        }
+    }
+
+    /**
+     * @since 0.3.0
+     */
+    public void visitPrecision(GlslPrecisionNode node) {
+        if (this.parent != null) {
+            this.parent.visitPrecision(node);
         }
     }
 
