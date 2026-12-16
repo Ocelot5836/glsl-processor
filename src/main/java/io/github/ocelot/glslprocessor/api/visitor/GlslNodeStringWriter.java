@@ -47,7 +47,9 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
     }
 
     private void accept(CharSequence text, boolean inline, boolean semicolon) {
-        this.builder.append(text);
+        if (!text.isEmpty()) {
+            this.builder.append(text);
+        }
         if (semicolon) {
             this.builder.append(';');
         }
@@ -400,7 +402,7 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.trimSemicolon();
         this.builder.append(" : ");
         node.getSecond().visit(inline);
-        this.trimSemicolon();
+//        this.trimSemicolon();
         this.accept("", false, false);
     }
 

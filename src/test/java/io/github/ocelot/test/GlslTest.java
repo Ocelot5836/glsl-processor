@@ -428,4 +428,16 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testWeirdConditional() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        void main() {
+            bool b = true;
+            b ? gl_FragColor = vec4(1.0) : gl_FragColor = vec4(0.0);
+            int a = b ? 4 : 2;
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }
