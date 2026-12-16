@@ -372,7 +372,14 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.builder.append(' ');
         this.builder.append(node.getOperand().getDelimiter());
         this.builder.append(' ');
-        node.getSecond().visit(inline);
+        GlslNode second = node.getSecond();
+        if(!(second instanceof GlslConstantNode)) {
+            this.builder.append('(');
+        }
+        second.visit(inline);
+        if(!(second instanceof GlslConstantNode)) {
+            this.builder.append(')');
+        }
         this.trimSemicolon();
         this.accept(")", false, false);
     }

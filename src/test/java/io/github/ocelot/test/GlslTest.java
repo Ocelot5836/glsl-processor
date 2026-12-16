@@ -464,4 +464,15 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testConditional() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        void main() {
+            bool flag = true;
+            int a = 5 * (flag ? 2 : 3);
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }
