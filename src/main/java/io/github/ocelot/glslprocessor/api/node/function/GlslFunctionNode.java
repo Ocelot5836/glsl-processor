@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 public final class GlslFunctionNode implements GlslRootNode {
 
     private GlslFunctionHeader header;
-    private GlslNodeList body;
+    private @Nullable GlslNodeList body;
 
     public GlslFunctionNode(GlslFunctionHeader header, @Nullable Collection<GlslNode> body) {
         this.header = header;
@@ -34,6 +34,7 @@ public final class GlslFunctionNode implements GlslRootNode {
 
     @Override
     public void visit(GlslNodeVisitor visitor) {
+		if (body == null) return;
         for (GlslNode node : this.body) {
             node.visit(visitor);
         }
@@ -112,6 +113,7 @@ public final class GlslFunctionNode implements GlslRootNode {
 
     @Override
     public Stream<GlslNode> stream() {
+		if (body == null) return Stream.of(this);
         return Stream.concat(Stream.of(this), this.body.stream().flatMap(GlslNode::stream));
     }
 
