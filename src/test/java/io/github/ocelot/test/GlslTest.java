@@ -416,4 +416,16 @@ public class GlslTest {
                     vec2 pcssDiskOffset[max(6, 4)];
                 };""");
     }
+
+    @Test
+    void testFunctionPrototype() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        void prototype(int a);
+
+        void main() {
+            prototype(5);
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }

@@ -93,8 +93,10 @@ public final class GlslTreeStringWriter extends GlslTreeVisitor {
         }
 
         this.visitor.clear();
-        this.visitor.visitFunctionDeclaration(node);
-        node.visit(this.visitor.indent());
+        GlslNodeVisitor bodyVisitor = this.visitor.visitFunctionDeclaration(node);
+        if (bodyVisitor != null) {
+            node.visit(bodyVisitor);
+        }
         this.visitor.visitFunctionDeclarationEnd(node);
         this.builder.append(this.visitor);
 

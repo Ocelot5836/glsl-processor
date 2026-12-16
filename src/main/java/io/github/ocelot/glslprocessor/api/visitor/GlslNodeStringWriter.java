@@ -449,15 +449,20 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
 
     public GlslNodeVisitor visitFunctionDeclaration(GlslFunctionNode node) {
         this.visitFunctionHeader(node.getHeader());
-        this.accept(" {", false, false);
         if (node.getBody() == null) {
-            this.accept("", false, true);
             return null;
         }
+
+        this.accept(" {", false, false);
         return this.indent();
     }
 
     public void visitFunctionDeclarationEnd(GlslFunctionNode node) {
+        if (node.getBody() == null) {
+            this.accept("", false, true);
+            return;
+        }
+
         this.acceptClosing();
     }
 
