@@ -452,4 +452,16 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testVarying() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        varying float test;
+
+        void main() {
+            test = 5.0;
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }

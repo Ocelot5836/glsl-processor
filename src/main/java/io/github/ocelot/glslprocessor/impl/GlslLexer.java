@@ -225,6 +225,10 @@ public class GlslLexer {
         OUT("out"),
         INOUT("inout"),
         UNIFORM("uniform"),
+        /**
+         * @since 0.3.0
+         */
+        VARYING("varying"),
         PATCH("patch"),
         SAMPLE("sample"),
         BUFFER("buffer"),
@@ -563,6 +567,7 @@ public class GlslLexer {
                 case PATCH -> GlslTypeQualifier.StorageType.PATCH;
                 case SAMPLE -> GlslTypeQualifier.StorageType.SAMPLE;
                 case UNIFORM -> GlslTypeQualifier.StorageType.UNIFORM;
+                case VARYING -> GlslTypeQualifier.StorageType.VARYING;
                 case BUFFER -> GlslTypeQualifier.StorageType.BUFFER;
                 case SHARED -> GlslTypeQualifier.StorageType.SHARED;
                 case COHERENT -> GlslTypeQualifier.StorageType.COHERENT;

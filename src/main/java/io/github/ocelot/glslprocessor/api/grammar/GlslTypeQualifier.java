@@ -135,6 +135,10 @@ public sealed interface GlslTypeQualifier {
         PATCH,
         SAMPLE,
         UNIFORM,
+        /**
+         * @since 0.3.0
+         */
+        VARYING,
         BUFFER,
         SHARED,
         COHERENT,
