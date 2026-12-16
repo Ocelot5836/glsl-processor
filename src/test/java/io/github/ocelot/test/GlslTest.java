@@ -475,4 +475,16 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testIncrement() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        void main() {
+            gl_FragColor = vec4(1.0);
+            i++;
+            gl_FragColor = vec4(0.0);
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }

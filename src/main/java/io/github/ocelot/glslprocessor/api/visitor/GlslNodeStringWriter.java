@@ -425,6 +425,7 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
 
     @Override
     public void visitUnary(GlslUnaryNode node) {
+        this.addIndent();
         GlslUnaryNode.Operand operand = node.getOperand();
         GlslNode expression = node.getExpression();
         switch (operand) {
@@ -454,6 +455,7 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
                 this.builder.append(operand.getDelimiter());
             }
         }
+        this.accept("", false, true);
     }
 
     public GlslNodeVisitor visitFunctionDeclaration(GlslFunctionNode node) {
