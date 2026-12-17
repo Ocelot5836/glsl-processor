@@ -492,7 +492,7 @@ public class GlslTest {
     void testA() throws GlslSyntaxException {
         GlslTree tree = GlslParser.parse("""
         void main() {
-            float t = -b - sqrt(disc);
+            float t = -(-b - sqrt(disc));
         }
         """);
         System.out.println(tree.toSourceString());

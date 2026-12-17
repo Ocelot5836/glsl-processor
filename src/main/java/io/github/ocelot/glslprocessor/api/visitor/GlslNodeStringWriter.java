@@ -362,13 +362,14 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.accept("", false, true);
     }
 
-    private boolean isOrderInsensitive(GlslNode node) {
+    private boolean isSimple(GlslNode node) {
         return node instanceof GlslConstantNode ||
                 node instanceof GlslInvokeFunctionNode ||
                 node instanceof GlslPrimitiveConstructorNode ||
                 node instanceof GlslGetArrayNode ||
                 node instanceof GlslGetFieldNode ||
-                node instanceof GlslVariableNode;
+                node instanceof GlslVariableNode ||
+                node instanceof GlslUnaryNode;
     }
 
     @Override
@@ -379,15 +380,15 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.builder.append('(');
         GlslNode first = node.getFirst();
         GlslNode second = node.getSecond();
-        boolean firstOrderInsensitive = this.isOrderInsensitive(first);
-        boolean secondOrderInsensitive = this.isOrderInsensitive(second);
+        boolean firstSimple = this.isSimple(first);
+        boolean secondSimple = this.isSimple(second);
 
-        if (!firstOrderInsensitive) {
+        if (!firstSimple) {
             this.builder.append('(');
         }
         first.visit(inline);
         this.trimSemicolon();
-        if (!firstOrderInsensitive) {
+        if (!firstSimple) {
             this.builder.append(')');
         }
 
@@ -395,12 +396,12 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.builder.append(node.getOperand().getDelimiter());
         this.builder.append(' ');
 
-        if (!secondOrderInsensitive) {
+        if (!secondSimple) {
             this.builder.append('(');
         }
         second.visit(inline);
         this.trimSemicolon();
-        if (!secondOrderInsensitive) {
+        if (!secondSimple) {
             this.builder.append(')');
         }
 
@@ -459,10 +460,9 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
                  BANG,
                  TILDE -> {
                 this.builder.append(operand.getDelimiter());
-                boolean simple = expression instanceof GlslConstantNode ||
-                        expression instanceof GlslGetArrayNode ||
-                        expression instanceof GlslGetFieldNode ||
-                        expression instanceof GlslVariableNode;
+                boolean simple = this.isSimple(expression) ||
+                        // Operations have their own outer parenthesis, so no need to add more
+                        expression instanceof GlslOperationNode;
                 if (!simple) {
                     this.builder.append('(');
                 }
