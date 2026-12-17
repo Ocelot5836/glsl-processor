@@ -119,7 +119,7 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
     }
 
     public void trimSemicolon() {
-        if (this.builder.codePointAt(this.builder.length() - 1) == ';') {
+        while (this.builder.codePointAt(this.builder.length() - 1) == ';') {
             this.builder.deleteCharAt(this.builder.length() - 1);
         }
     }
@@ -362,25 +362,48 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
         this.accept("", false, true);
     }
 
+    private boolean isOrderInsensitive(GlslNode node) {
+        return node instanceof GlslConstantNode ||
+                node instanceof GlslInvokeFunctionNode ||
+                node instanceof GlslPrimitiveConstructorNode ||
+                node instanceof GlslGetArrayNode ||
+                node instanceof GlslGetFieldNode ||
+                node instanceof GlslVariableNode;
+    }
+
     @Override
     public void visitOperation(GlslOperationNode node) {
         GlslNodeStringWriter inline = this.inline();
         this.addIndent();
+
         this.builder.append('(');
-        node.getFirst().visit(inline);
+        GlslNode first = node.getFirst();
+        GlslNode second = node.getSecond();
+        boolean firstOrderInsensitive = this.isOrderInsensitive(first);
+        boolean secondOrderInsensitive = this.isOrderInsensitive(second);
+
+        if (!firstOrderInsensitive) {
+            this.builder.append('(');
+        }
+        first.visit(inline);
         this.trimSemicolon();
+        if (!firstOrderInsensitive) {
+            this.builder.append(')');
+        }
+
         this.builder.append(' ');
         this.builder.append(node.getOperand().getDelimiter());
         this.builder.append(' ');
-        GlslNode second = node.getSecond();
-        if(!(second instanceof GlslConstantNode)) {
+
+        if (!secondOrderInsensitive) {
             this.builder.append('(');
         }
         second.visit(inline);
-        if(!(second instanceof GlslConstantNode)) {
+        this.trimSemicolon();
+        if (!secondOrderInsensitive) {
             this.builder.append(')');
         }
-        this.trimSemicolon();
+
         this.accept(")", false, false);
     }
 

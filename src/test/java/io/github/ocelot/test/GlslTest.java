@@ -487,4 +487,14 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testA() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        void main() {
+            float t = -b - sqrt(disc);
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }
