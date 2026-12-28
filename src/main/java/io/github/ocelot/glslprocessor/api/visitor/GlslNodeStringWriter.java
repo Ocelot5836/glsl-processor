@@ -352,13 +352,34 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
     public void visitAssign(GlslAssignmentNode node) {
         GlslNodeStringWriter inline = this.inline();
         this.addIndent();
-        node.getFirst().visit(inline);
+
+        GlslNode first = node.getFirst();
+        GlslNode second = node.getSecond();
+        boolean firstSimple = this.isSimple(first);
+        boolean secondSimple = this.isSimple(second);
+
+        if (!firstSimple) {
+            this.builder.append('(');
+        }
+        first.visit(inline);
         this.trimSemicolon();
+        if (!firstSimple) {
+            this.builder.append(')');
+        }
+
         this.builder.append(' ');
         this.builder.append(node.getOperand().getDelimiter());
         this.builder.append(' ');
-        node.getSecond().visit(inline);
+
+        if (!secondSimple) {
+            this.builder.append('(');
+        }
+        second.visit(inline);
         this.trimSemicolon();
+        if (!secondSimple) {
+            this.builder.append(')');
+        }
+
         this.accept("", false, true);
     }
 
@@ -412,13 +433,34 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
     public void visitCompare(GlslCompareNode node) {
         GlslNodeStringWriter inline = this.inline();
         this.addIndent();
-        node.getFirst().visit(inline);
+
+        GlslNode first = node.getFirst();
+        GlslNode second = node.getSecond();
+        boolean firstSimple = this.isSimple(first);
+        boolean secondSimple = this.isSimple(second);
+
+        if (!firstSimple) {
+            this.builder.append('(');
+        }
+        first.visit(inline);
         this.trimSemicolon();
+        if (!firstSimple) {
+            this.builder.append(')');
+        }
+
         this.builder.append(' ');
         this.builder.append(node.getOperand().getDelimiter());
         this.builder.append(' ');
-        node.getSecond().visit(inline);
+
+        if (!secondSimple) {
+            this.builder.append('(');
+        }
+        second.visit(inline);
         this.trimSemicolon();
+        if (!secondSimple) {
+            this.builder.append(')');
+        }
+
         this.accept("", false, false);
     }
 
@@ -426,14 +468,45 @@ public final class GlslNodeStringWriter extends GlslNodeVisitor {
     public void visitCondition(GlslConditionalNode node) {
         GlslNodeStringWriter inline = this.inline();
         this.addIndent();
-        node.getCondition().visit(inline);
+
+        GlslNode condition = node.getCondition();
+        GlslNode first = node.getFirst();
+        GlslNode second = node.getSecond();
+        boolean conditionSimple = this.isSimple(condition);
+        boolean firstSimple = this.isSimple(first);
+        boolean secondSimple = this.isSimple(second);
+
+        if (!conditionSimple) {
+            this.builder.append('(');
+        }
+        condition.visit(inline);
         this.trimSemicolon();
+        if (!conditionSimple) {
+            this.builder.append(')');
+        }
+
         this.builder.append(" ? ");
-        node.getFirst().visit(inline);
+
+        if (!firstSimple) {
+            this.builder.append('(');
+        }
+        first.visit(inline);
         this.trimSemicolon();
+        if (!firstSimple) {
+            this.builder.append(')');
+        }
+
         this.builder.append(" : ");
-        node.getSecond().visit(inline);
-//        this.trimSemicolon();
+
+        if (!secondSimple) {
+            this.builder.append('(');
+        }
+        second.visit(inline);
+        this.trimSemicolon();
+        if (!secondSimple) {
+            this.builder.append(')');
+        }
+
         this.accept("", false, false);
     }
 

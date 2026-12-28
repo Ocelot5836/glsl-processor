@@ -497,4 +497,21 @@ public class GlslTest {
         """);
         System.out.println(tree.toSourceString());
     }
+
+    @Test
+    void testEvilTernary() throws GlslSyntaxException {
+        GlslTree tree = GlslParser.parse("""
+        out vec4 fragColor;
+        
+        void main() {
+            bool flag = true;
+            if((true ? (5 * ((flag = false) ? 2 : 3) > 2) : true) == false) {
+                fragColor = vec4(0.0, 0.8, 0.0, 1.0);
+            } else {
+                fragColor = vec4(0.9, 0.0, 0.0, 1.0);
+            }
+        }
+        """);
+        System.out.println(tree.toSourceString());
+    }
 }
